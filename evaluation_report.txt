@@ -1,0 +1,16 @@
+=== MICROBIOME PREDICTION MODEL EVALUATION REPORT ===
+
+Overall Model Performance:
+                   bray_curtis_distance  cosine_similarity  euclidean_distance  compositional_accuracy_0.1  compositional_accuracy_0.05       mse       mae
+General Model                  0.329928           0.848771            0.240392                    0.979213                     0.952231  0.001124  0.010817
+Seasonal Model                 0.331911           0.841756            0.240849                    0.978527                     0.951182  0.001123  0.010882
+Time Series Model              0.369316           0.827177            0.272569                    0.977035                     0.946333  0.001425  0.012109
+
+Best Model for Each Metric:
+bray_curtis_distance: General Model (0.3299)
+cosine_similarity: General Model (0.8488)
+euclidean_distance: General Model (0.2404)
+compositional_accuracy_0.1: General Model (0.9792)
+compositional_accuracy_0.05: General Model (0.9522)
+mse: Time Series Model (0.0014)
+mae: Time Series Model (0.0121)

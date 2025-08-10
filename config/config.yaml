@@ -1,0 +1,107 @@
+# Configuration file for microbiome prediction models
+
+# Development settings
+development:
+  mode: true  # Set to false for reproducible results
+  random_seed: null  # null for random, or set to integer for fixed seed
+
+data:
+  # Dev mode: use the split data (5096 samples)
+  dev:
+    train_data_path: "train_data/train_data.csv"
+    train_metadata_path: "train_data/train_metadata.csv"
+  
+  # Test mode: use the original full data (6096 samples)
+  test:
+    train_data_path: "test_data/train_data_original.csv"
+    train_metadata_path: "test_data/train_metadata_original.csv"
+  
+  test_size: 0.2
+  random_state: 42
+
+preprocessing:
+  # Features to use for prediction
+  metadata_features:
+    - "sex"
+    - "age"
+    - "social_group"
+    - "group_size"
+    - "rain_month_mm"
+    - "season"
+    - "hydro_year"
+    - "month"
+    - "collection_date"
+    - "diet_PC1"
+    - "diet_PC2"
+    - "diet_PC3"
+    - "diet_PC4"
+    - "diet_PC5"
+    - "diet_PC6"
+    - "diet_PC7"
+    - "diet_PC8"
+    - "diet_PC9"
+    - "diet_PC10"
+    - "diet_PC11"
+    - "diet_PC12"
+    - "diet_PC13"
+  
+  # Categorical features that need encoding
+  categorical_features:
+    - "sex"
+    - "social_group"
+    - "season"
+
+models:
+  general:
+    type: "xgboost"
+    params:
+      n_estimators: 300
+      max_depth: 8
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      reg_alpha: 0.1
+      reg_lambda: 1.0
+      random_state: 42
+  
+  seasonal:
+    dry_season:
+      type: "xgboost"
+      params:
+        n_estimators: 350
+        max_depth: 8
+        learning_rate: 0.04
+        subsample: 0.9
+        colsample_bytree: 0.8
+        reg_alpha: 0.1
+        reg_lambda: 1.0
+        random_state: 42
+    wet_season:
+      type: "xgboost"
+      params:
+        n_estimators: 350
+        max_depth: 8
+        learning_rate: 0.04
+        subsample: 0.9
+        colsample_bytree: 0.8
+        reg_alpha: 0.1
+        reg_lambda: 1.0
+        random_state: 42
+  
+  timeseries:
+    type: "lstm"
+    params:
+      sequence_length: 6
+      hidden_units: 64
+      dropout: 0.3
+      epochs: 30
+      batch_size: 32
+      learning_rate: 0.001
+      patience: 5
+
+evaluation:
+  metrics:
+    - "bray_curtis"
+    - "cosine_similarity"
+    - "euclidean"
+  cv_folds: 5 
